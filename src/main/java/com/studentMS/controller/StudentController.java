@@ -10,16 +10,17 @@ import java.net.URI;
 import java.util.List;
 
 @RestController
-@RequestMapping("/")
-@CrossOrigin(origins = "*") // for dev: allow requests from React dev server
+@RequestMapping("/api/students")
+@CrossOrigin(origins = "*")
 public class StudentController {
+
 	private final StudentService service;
 
 	public StudentController(StudentService service) {
 		this.service = service;
 	}
 
-	@GetMapping("/")
+	@GetMapping
 	public List<Student> list() {
 		return service.findAll();
 	}
@@ -29,7 +30,7 @@ public class StudentController {
 		return service.findById(id).map(ResponseEntity::ok).orElse(ResponseEntity.notFound().build());
 	}
 
-	@PostMapping("/add")
+	@PostMapping
 	public ResponseEntity<Student> create(@RequestBody Student student) {
 		Student saved = service.save(student);
 		return ResponseEntity.created(URI.create("/api/students/" + saved.getId())).body(saved);

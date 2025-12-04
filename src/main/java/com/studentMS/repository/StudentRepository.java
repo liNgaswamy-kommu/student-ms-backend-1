@@ -8,5 +8,5 @@ import com.studentMS.entity.Student;
 
 @Repository
 public interface StudentRepository extends JpaRepository<Student, Long> {
-// custom finder examples
+
 }
